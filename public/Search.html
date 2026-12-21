@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search MusicPulse</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+    <script src="Search.js" defer></script>
+</head>
+
+<body>
+    <div class="navbar">
+        <h2 class="brand">MusicPulse</h2>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/search">Search</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/help">Help</a></li>
+        </ul>
+    </div>
+
+    <div class="hero">
+        <h1>Search any artist</h1>
+        <p>Powered by Deezer</p>
+        <form onsubmit="searchArtist(); return false;">
+            <label for="artistName">Artist: </label>
+            <input type="text" id="artistName" placeholder="Artist name..." required>
+            <input type="submit" class="custom-btn" value="Search">
+        </form>
+        <p id="searchMessage"></p>
+    </div>
+
+    <div class="content">
+        <div id="results">
+            <h2 id="resultsTitle"></h2>
+
+            <div class="card">
+                <h3>Top tracks</h3>
+                <ol id="trackList"></ol>
+                <canvas id="trackChart"></canvas>
+            </div>
+
+            <div class="card">
+                <h3>Albums</h3>
+                <div class="swiper">
+                    <div class="swiper-wrapper" id="albumWrapper"></div>
+                    <div class="swiper-button-prev"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Similar artists</h3>
+                <div id="similarList"></div>
+            </div>
+
+            <div class="card">
+                <p>Deezer fans: <span id="fans"></span></p>
+                <button class="custom-btn" onclick="saveArtist()">+ Save Artist</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>Saved artists</h3>
+            <p id="saveMessage"></p>
+            <div id="savedList"></div>
+        </div>
+    </div>
+</body>
+
+</html>
